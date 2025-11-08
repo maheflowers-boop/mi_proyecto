@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Administradores</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif;}
+
+    body {
+      background: linear-gradient(135deg, #004aad, #007bff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      color: #333;
+    }
+
+    header {
+      text-align:center;
+      margin-bottom:25px;
+    }
+
+    header img {
+      width:140px;
+      height:auto;
+      margin-bottom:10px;
+      filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+
+    header h1 {
+      color:white;
+      font-size:1.8rem;
+      font-weight:600;
+      text-shadow:1px 1px 4px rgba(0,0,0,0.3);
+    }
+
+    .form-container {
+      background:white;
+      border-radius:20px;
+      padding:40px;
+      width:90%;
+      max-width:420px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.25);
+      text-align:center;
+    }
+
+    h2 {
+      color:#004aad;
+      margin-bottom:20px;
+      font-weight:600;
+    }
+
+    label {
+      display:block;
+      text-align:left;
+      color:#004aad;
+      font-weight:600;
+      margin-top:10px;
+    }
+
+    input {
+      width:100%;
+      padding:10px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      margin-top:5px;
+      font-size:1rem;
+    }
+
+    button {
+      width:100%;
+      background:#004aad;
+      color:white;
+      border:none;
+      padding:12px;
+      border-radius:8px;
+      margin-top:20px;
+      font-weight:600;
+      cursor:pointer;
+      transition:all 0.2s ease-in-out;
+    }
+
+    button:hover {
+      background:#00337a;
+      transform:scale(1.03);
+    }
+
+    .volver {
+      margin-top:15px;
+      display:inline-block;
+      color:#004aad;
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    .volver:hover {
+      color:#00337a;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="/static/logo_maristas.jpg" alt="Logo Maristas">
+    <h1>Unidad Educativa Marcelino Champagnat II</h1>
+  </header>
+
+  <div class="form-container">
+    <h2>👨‍💼 Registro de Administradores</h2>
+
+    <form method="POST">
+      <label>Cédula de Identidad</label>
+      <input type="text" name="ci" required>
+
+      <label>Nombre Completo</label>
+      <input type="text" name="nombre" required>
+
+      <label>Cargo</label>
+      <input type="text" name="cargo" required placeholder="Ej: Director, Secretario, etc.">
+
+      <label>Teléfono</label>
+      <input type="text" name="telefono" required>
+
+      <label>Contraseña</label>
+      <input type="password" name="rude" required>
+
+      <button type="submit">Registrar Administrador</button>
+    </form>
+
+    <a href="{{ url_for('panel_admin') }}" class="volver">⬅ Volver al Panel</a>
+  </div>
+
+</body>
+</html>

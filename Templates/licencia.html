@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Licencias - Sistema Web</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif;}
+    body {
+      background: linear-gradient(135deg, #004aad, #007bff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+    header { text-align:center; margin-bottom:25px; }
+    header img { width:140px; height:auto; margin-bottom:10px; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+    header h1 { color:white; font-size:1.8rem; font-weight:600; text-shadow:1px 1px 4px rgba(0,0,0,0.3); }
+    .form-container {
+      background:white;
+      border-radius:20px;
+      padding:40px;
+      width:90%;
+      max-width:420px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.25);
+      text-align:center;
+    }
+    h2 { color:#004aad; margin-bottom:20px; font-weight:600; }
+    label { display:block; text-align:left; color:#004aad; font-weight:600; margin-top:10px; }
+    input, textarea, select { width:100%; padding:10px; border:1px solid #ccc; border-radius:8px; margin-top:5px; font-size:1rem; }
+    textarea { resize:none; height:80px; }
+    button {
+      width:100%; background:#004aad; color:white; border:none; padding:12px; border-radius:8px;
+      margin-top:20px; font-weight:600; cursor:pointer; transition: all 0.2s ease-in-out;
+    }
+    button:hover { background:#00337a; transform:scale(1.03); }
+    .mensaje { margin-top:15px; font-weight:600; opacity:0; transition:opacity .5s; }
+    .mensaje.visible {opacity:1;}
+    .exito {color:#006400; background:#d8ffd8; padding:10px; border-radius:6px;}
+    .error {color:#a10000; background:#ffd6d6; padding:10px; border-radius:6px;}
+    .volver { margin-top:15px; display:inline-block; color:#004aad; text-decoration:none; font-weight:600; }
+    .volver:hover {color:#00337a;}
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="/static/logo_maristas.jpg" alt="Logo Maristas">
+    <h1>Unidad Educativa Marcelino Champagnat II</h1>
+  </header>
+
+  <div class="form-container">
+    <h2>Registrar Licencia</h2>
+
+    <form id="formLicencia" action="/registrar_licencia" method="POST" enctype="multipart/form-data">
+      <label>Nombre del estudiante</label>
+      <!-- Aquí se muestra automáticamente el nombre del usuario -->
+<input type="text" id="nombre_alumno" name="nombre_alumno" required 
+       value="{{ nombre_alumno }}" readonly>
+
+
+      <label>Curso</label>
+      <select id="curso" name="curso" required>
+        <option value="">Seleccione un curso</option>
+        <optgroup label="Inicial">
+          <option value="1ro de Inicial">1ro de Inicial</option>
+          <option value="2do de Inicial">2do de Inicial</option>
+        </optgroup>
+        <optgroup label="Primaria">
+          <option value="1ro de Primaria">1ro de Primaria</option>
+          <option value="2do de Primaria">2do de Primaria</option>
+          <option value="3ro de Primaria">3ro de Primaria</option>
+          <option value="4to de Primaria">4to de Primaria</option>
+          <option value="5to de Primaria">5to de Primaria</option>
+          <option value="6to de Primaria">6to de Primaria</option>
+        </optgroup>
+        <optgroup label="Secundaria">
+          <option value="1ro de Secundaria">1ro de Secundaria</option>
+          <option value="2do de Secundaria">2do de Secundaria</option>
+          <option value="3ro de Secundaria">3ro de Secundaria</option>
+          <option value="4to de Secundaria">4to de Secundaria</option>
+          <option value="5to de Secundaria">5to de Secundaria</option>
+          <option value="6to de Secundaria">6to de Secundaria</option>
+        </optgroup>
+      </select>
+
+      <label>Paralelo</label>
+      <select id="paralelo" name="paralelo" required>
+        <option value="">Seleccione un paralelo</option>
+        <option value="A">A</option>
+        <option value="B">B</option>
+      </select>
+
+      <label>Motivo</label>
+      <select id="motivo" name="motivo" required>
+        <option value="">Seleccione un motivo</option>
+        <option value="Salud">Salud</option>
+        <option value="Familiar">Familiar</option>
+        <option value="Personal">Personal</option>
+        <option value="Otro">Otro</option>
+      </select>
+
+      <label>Detalle del motivo</label>
+      <textarea id="detalle" name="detalle" required></textarea>
+
+      <label>Desde</label>
+      <input type="date" id="fecha_inicio" name="fecha_inicio" required>
+
+      <label>Hasta</label>
+      <input type="date" id="fecha_fin" name="fecha_fin" required>
+
+      <label>Archivo justificativo (opcional)</label>
+      <input type="file" id="archivo" name="archivo" accept=".pdf,.jpg,.png">
+
+      <button type="submit">Registrar Licencia</button>
+      <p id="mensaje" class="mensaje"></p>
+    </form>
+
+    <a href="/" class="volver">⬅ Volver al inicio</a>
+  </div>
+
+  <script>
+document.getElementById("formLicencia").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const formData = new FormData(e.target);
+  const mensaje = document.getElementById("mensaje");
+
+  try {
+    const respuesta = await fetch("/registrar_licencia", { 
+      method: "POST", 
+      body: formData, 
+      credentials: "include" 
+    });
+    const data = await respuesta.json();
+
+    if (data.mensaje) {
+      mensaje.innerHTML = `
+        <div class="exito">${data.mensaje}</div>
+        <a href="/imprimir_formulario/${data.id_licencia}" target="_blank"
+           style="display:inline-block;background:#004aad;color:white;
+                  padding:12px 0;width:100%;border-radius:10px;text-decoration:none;
+                  font-weight:600;margin-top:10px;">
+           📄 Generar e Imprimir PDF
+        </a>
+      `;
+      mensaje.className = "mensaje visible exito";
+      e.target.reset();
+    } else {
+      mensaje.textContent = data.error;
+      mensaje.className = "mensaje visible error";
+    }
+  } catch {
+    mensaje.textContent = "⚠️ Error de conexión con el servidor.";
+    mensaje.className = "mensaje visible error";
+  }
+});
+</script>
+
+</body>
+</html>

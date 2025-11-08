@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inicio de Sesión</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #004aad, #007bff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      position: relative;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    header img {
+      width: 250px;
+      height: auto;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      color: white;
+      font-size: 2rem;
+      font-weight: 600;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .login-container {
+      background: white;
+      padding: 40px 35px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      font-weight: 600;
+      color: #004aad;
+      margin-top: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-top: 5px;
+      font-size: 1rem;
+    }
+
+    button {
+      width: 100%;
+      background: #004aad;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+    }
+
+    button:hover {
+      background: #00337a;
+      transform: scale(1.03);
+    }
+
+    .mensaje {
+      margin-top: 15px;
+      font-weight: 600;
+      opacity: 0;
+      transition: 0.5s;
+    }
+
+    .visible {
+      opacity: 1;
+    }
+
+    .exito {
+      color: #006400;
+      background: #d8ffd8;
+      padding: 10px;
+      border-radius: 6px;
+    }
+
+    .error {
+      color: #a10000;
+      background: #ffd6d6;
+      padding: 10px;
+      border-radius: 6px;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      color: white;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="{{ url_for('static', filename='logo_maristas.jpg') }}" alt="Logo Maristas">
+    <h1>Unidad Educativa Marcelino Champagnat II</h1>
+  </header>
+
+  <div class="login-container">
+    <form id="loginForm">
+      <label>Cédula de Identidad</label>
+      <input type="text" name="ci" required>
+
+      <label>Código RUDE</label>
+      <input type="password" name="rude" required>
+
+      <button type="submit">Ingresar</button>
+      <p id="mensaje" class="mensaje"></p>
+    </form>
+  </div>
+
+  <footer>
+    Sistema Web realizado por <strong>Branko Filipovic y Dairo Ticona</strong>
+  </footer>
+
+  <script>
+  document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const mensaje = document.getElementById("mensaje");
+    try {
+      const resp = await fetch("/login", { method: "POST", body: formData, credentials: "include" });
+      const data = await resp.json();
+      if (data.mensaje) {
+        mensaje.textContent = data.mensaje;
+        mensaje.className = "mensaje visible exito";
+        setTimeout(() => (window.location.href = data.redirigir), 1000);
+      } else {
+        mensaje.textContent = data.error || "Datos incorrectos.";
+        mensaje.className = "mensaje visible error";
+      }
+    } catch {
+      mensaje.textContent = "⚠️ Error de conexión con el servidor.";
+      mensaje.className = "mensaje visible error";
+    }
+  });
+  </script>
+</body>
+</html>

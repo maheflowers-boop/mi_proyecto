@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Estudiantes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif;}
+
+    body {
+      background: linear-gradient(135deg, #004aad, #007bff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    header {
+      text-align:center;
+      margin-bottom:25px;
+    }
+
+    header img {
+      width:140px;
+      height:auto;
+      margin-bottom:10px;
+      filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+
+    header h1 {
+      color:white;
+      font-size:1.8rem;
+      font-weight:600;
+      text-shadow:1px 1px 4px rgba(0,0,0,0.3);
+    }
+
+    .form-container {
+      background:white;
+      border-radius:20px;
+      padding:40px;
+      width:90%;
+      max-width:600px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.25);
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    h2 {
+      color:#004aad;
+      margin-bottom:20px;
+      font-weight:600;
+    }
+
+    h3 {
+      text-align:left;
+      color:#004aad;
+      margin-top:20px;
+      font-size:1.1rem;
+    }
+
+    label {
+      display:block;
+      text-align:left;
+      color:#004aad;
+      font-weight:600;
+      margin-top:10px;
+    }
+
+    input, select {
+      width:100%;
+      padding:10px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      margin-top:5px;
+      font-size:1rem;
+    }
+
+    button {
+      width:100%;
+      background:#004aad;
+      color:white;
+      border:none;
+      padding:12px;
+      border-radius:8px;
+      margin-top:25px;
+      font-weight:600;
+      cursor:pointer;
+      transition:all 0.2s ease-in-out;
+    }
+
+    button:hover {
+      background:#00337a;
+      transform:scale(1.03);
+    }
+
+    .volver {
+      margin-top:15px;
+      display:inline-block;
+      color:#004aad;
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    .volver:hover {
+      color:#00337a;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="/static/logo_maristas.jpg" alt="Logo Maristas">
+    <h1>Unidad Educativa Marcelino Champagnat II</h1>
+  </header>
+
+  <div class="form-container">
+    <h2>🧑‍🎓 Registro de Estudiantes</h2>
+
+    <form method="POST">
+      <label>Cédula de Identidad</label>
+      <input type="text" name="ci" required>
+
+      <label>RUDE</label>
+      <input type="text" name="rude" required>
+
+      <label>Nombres</label>
+      <input type="text" name="nombres" required>
+
+      <label>Apellido Paterno</label>
+      <input type="text" name="apellido_paterno" required>
+
+      <label>Apellido Materno</label>
+      <input type="text" name="apellido_materno" required>
+
+      <label>Fecha de Nacimiento</label>
+      <input type="date" name="fecha_nacimiento" id="fecha_nacimiento" required>
+
+      <label>Edad</label>
+      <input type="number" name="edad" id="edad" readonly>
+
+      <label>Sexo</label>
+      <select name="sexo" required>
+        <option value="">Seleccione</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Femenino">Femenino</option>
+      </select>
+
+      <label>Curso</label>
+      <select name="curso" required>
+        <option value="">Seleccione un curso</option>
+        <optgroup label="Inicial">
+          <option value="1ro de Inicial">1ro de Inicial</option>
+          <option value="2do de Inicial">2do de Inicial</option>
+        </optgroup>
+        <optgroup label="Primaria">
+          <option value="1ro de Primaria">1ro de Primaria</option>
+          <option value="2do de Primaria">2do de Primaria</option>
+          <option value="3ro de Primaria">3ro de Primaria</option>
+          <option value="4to de Primaria">4to de Primaria</option>
+          <option value="5to de Primaria">5to de Primaria</option>
+          <option value="6to de Primaria">6to de Primaria</option>
+        </optgroup>
+        <optgroup label="Secundaria">
+          <option value="1ro de Secundaria">1ro de Secundaria</option>
+          <option value="2do de Secundaria">2do de Secundaria</option>
+          <option value="3ro de Secundaria">3ro de Secundaria</option>
+          <option value="4to de Secundaria">4to de Secundaria</option>
+          <option value="5to de Secundaria">5to de Secundaria</option>
+          <option value="6to de Secundaria">6to de Secundaria</option>
+        </optgroup>
+      </select>
+
+      <label>Paralelo</label>
+      <select name="paralelo" required>
+        <option value="">Seleccione</option>
+        <option value="A">A</option>
+        <option value="B">B</option>
+      </select>
+
+      <label>Dirección</label>
+      <input type="text" name="direccion" required>
+
+      <label>Teléfono</label>
+      <input type="text" name="telefono">
+
+      <h3>👨‍👩‍👧 Datos del Tutor</h3>
+
+      <label>Nombre del Tutor</label>
+      <input type="text" name="tutor_nombre" required>
+
+      <label>Teléfono del Tutor</label>
+      <input type="text" name="tutor_telefono" required>
+
+      <label>Email del Tutor</label>
+      <input type="email" name="tutor_email">
+
+      <button type="submit">Registrar Estudiante</button>
+    </form>
+
+    <a href="{{ url_for('panel_admin') }}" class="volver">⬅ Volver al Panel</a>
+  </div>
+
+  <script>
+    // 🔹 Calcular edad automáticamente
+    document.getElementById("fecha_nacimiento").addEventListener("change", function() {
+      const fechaNac = new Date(this.value);
+      const hoy = new Date();
+      let edad = hoy.getFullYear() - fechaNac.getFullYear();
+      const mes = hoy.getMonth() - fechaNac.getMonth();
+
+      if (mes < 0 || (mes === 0 && hoy.getDate() < fechaNac.getDate())) {
+        edad--;
+      }
+
+      document.getElementById("edad").value = edad >= 0 ? edad : "";
+    });
+  </script>
+
+</body>
+</html>

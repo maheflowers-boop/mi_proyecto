@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel del Administrador</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #004aad, #007bff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      color: #333;
+      position: relative;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    header img {
+      width: 250px; /* Igual que en login */
+      height: auto;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      color: white;
+      font-size: 2rem;
+      font-weight: 600;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .panel-container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      width: 90%;
+      max-width: 450px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    h2 {
+      color: #004aad;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: block;
+      background: #004aad;
+      color: white;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin: 10px 0;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .btn:hover {
+      background: #00337a;
+      transform: scale(1.03);
+    }
+
+    .logout {
+      margin-top: 20px;
+      display: inline-block;
+      color: #004aad;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .logout:hover {
+      color: #00337a;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      color: white;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="{{ url_for('static', filename='logo_maristas.jpg') }}" alt="Logo Maristas">
+    <h1>Unidad Educativa Marcelino Champagnat II</h1>
+  </header>
+
+  <div class="panel-container">
+    <h2>🛠 Panel del Administrador</h2>
+
+    <a href="{{ url_for('registro_estudiante') }}" class="btn">🧑‍🎓 Registro de Estudiantes</a>
+    <a href="{{ url_for('registro_admin') }}" class="btn">👨‍💼 Registro de Administradores</a>
+    <a href="{{ url_for('reporte_licencias') }}" class="btn">📋 Reporte de Licencias</a>
+
+    <a href="{{ url_for('logout') }}" class="logout">🚪 Cerrar Sesión</a>
+  </div>
+
+  <footer>
+    Sistema Web realizado por <strong>Branko Filipovic</strong>
+  </footer>
+
+</body>
+</html>

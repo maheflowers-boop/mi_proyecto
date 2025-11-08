@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reporte de Licencias</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif;}
+
+    body {
+      background: linear-gradient(135deg, #004aad, #007bff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    header img {
+      width: 140px;
+      height: auto;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    }
+
+    header h1 {
+      color: white;
+      font-size: 1.8rem;
+      font-weight: 600;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+    }
+
+    .contenedor {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      width: 95%;
+      max-width: 1000px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    }
+
+    h2 {
+      text-align: center;
+      color: #004aad;
+      font-weight: 600;
+      margin-bottom: 25px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background-color: #004aad;
+      color: white;
+    }
+
+    tr:hover {
+      background-color: #f6f6f6;
+    }
+
+    .descargar-btn, .imprimir-btn, .formulario-btn {
+      display: inline-block;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: white;
+      text-decoration: none;
+      transition: all 0.2s ease-in-out;
+      margin: 2px;
+    }
+
+    .descargar-btn { background-color: #004aad; }
+    .descargar-btn:hover { background-color: #00337a; transform: scale(1.05); }
+
+    .imprimir-btn { background-color: #28a745; }
+    .imprimir-btn:hover { background-color: #218838; transform: scale(1.05); }
+
+    .formulario-btn { background-color: #007bff; }
+    .formulario-btn:hover { background-color: #0056b3; transform: scale(1.05); }
+
+    .no-archivo {
+      color: #888;
+      font-style: italic;
+    }
+
+    .mensaje {
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #004aad;
+    }
+
+    .volver {
+      margin-top: 25px;
+      display: inline-block;
+      color: #004aad;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .volver:hover {
+      color: #00337a;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="/static/logo_maristas.jpg" alt="Logo Maristas">
+    <h1>Unidad Educativa Marcelino Champagnat II</h1>
+  </header>
+
+  <div class="contenedor">
+    <h2>📋 Reporte de Licencias Registradas</h2>
+
+    {% with mensajes = get_flashed_messages() %}
+      {% if mensajes %}
+        <div class="mensaje">
+          {% for msg in mensajes %}
+            {{ msg }}
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Estudiante</th>
+          <th>Motivo</th>
+          <th>Detalle</th>
+          <th>Desde</th>
+          <th>Hasta</th>
+          <th>Registrado</th>
+          <th>Archivo</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for l in licencias %}
+        <tr>
+          <td>{{ l.id }}</td>
+          <td>{{ l.nombre_alumno }}</td>
+          <td>{{ l.motivo }}</td>
+          <td>{{ l.detalle }}</td>
+          <td>{{ l.fecha_inicio }}</td>
+          <td>{{ l.fecha_fin }}</td>
+          <td>{{ l.fecha_registro }}</td>
+          <td>
+            {% if l.tiene_archivo %}
+              <a href="{{ url_for('descargar_archivo', id=l.id) }}" class="descargar-btn">⬇ Descargar</a>
+            {% else %}
+              <span class="no-archivo">Sin archivo</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{{ url_for('imprimir_formulario', id=l.id) }}" class="imprimir-btn">🖨️ Imprimir</a>
+            <a href="{{ url_for('imprimir_formulario', id=l.id) }}" class="formulario-btn">📄 PDF</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div style="text-align:center;">
+      <a href="{{ url_for('panel_admin') }}" class="volver">⬅ Volver al Panel</a>
+    </div>
+  </div>
+
+</body>
+</html>

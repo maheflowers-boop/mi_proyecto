@@ -1,0 +1,97 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f1f3f6;
+  color: #333;
+}
+
+header {
+  background-color: #004aad;
+  color: rgb(68, 9, 9);
+  text-align: center;
+  padding: 20px 10px;
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  background-color: #e0e0e0;
+  padding: 10px;
+  gap: 10px;
+}
+
+.menu button {
+  background: #004aad;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+.menu button:hover {
+  background: #00337a;
+}
+
+.seccion {
+  display: none;
+  max-width: 400px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.seccion.activa {
+  display: block;
+}
+
+h3 {
+  text-align: center;
+  color: #004aad;
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input, textarea, select, button {
+  width: 100%;
+  margin-top: 5px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+button {
+  background-color: #004aad;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 15px;
+}
+
+button:hover {
+  background-color: #002d6b;
+}
+
+footer {
+  text-align: center;
+  background: #004aad;
+  color: white;
+  padding: 15px;
+  font-size: 0.9rem;
+  margin-top: 30px;
+}
